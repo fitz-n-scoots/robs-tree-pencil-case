@@ -72,10 +72,14 @@ rotate([165,15,0])
     hull_sphere_snake([[0,-5,0,7],[10,8.5,0,6],
     [2,62.50,-2.5,6]]);
     
-translate([0,25,100])
-rotate([0,0,0])
-    hull_sphere_snake([[0,-5,0,5],[10,8.5,10,4.2],
-    [2,62.50,20,2]]);
+hull_sphere_snake([
+    [0, 0, 80, 7],
+    [30, 20, 85, 6],
+    [35, 40, 90, 6]
+  ]);
+
+  translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
+
 
 
 
