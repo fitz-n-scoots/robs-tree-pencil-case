@@ -12,10 +12,10 @@ union(){
      
     translate([0,0,cylinder_hight/2])
     
-    cylinder(h = cylinder_hight,r = cylinder_rad, center = true);
+    bark_cylinder(h = cylinder_hight,r = cylinder_rad, center = true);
         
-    translate([0,0,90])
-    cylinder(h = cylinder_hight-10,r = cylinder_rad-2);
+    translate([0,0,55])
+    cylinder(h = 110,r = cylinder_rad-2);
         
     }
 }
@@ -43,7 +43,7 @@ difference(){
     [2,-20,65,6]]);
     
 hull_sphere_snake([
-    [0, 0, 80, 7],
+    [15, 15, 80, 7],
     [30, 20, 85, 6],
     [35, 40, 90, 6]
   ]);
