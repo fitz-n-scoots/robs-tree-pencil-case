@@ -68,7 +68,7 @@ translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
 translate([7, -55, 86]) rotate([0, 0, -100]) branch_key(offset_to_zero = false);
 
 
-translate([-80,6,150]) rotate([0, -150, 0]) branch_key(offset_to_zero = false);
+translate([-80,6,150]) rotate([180, -150, 0]) branch_key(offset_to_zero = false);
 
 
 
