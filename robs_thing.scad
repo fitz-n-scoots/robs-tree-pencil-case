@@ -33,25 +33,22 @@ bark_scrape_rad = [0.025, 0.1, 0.125, 0.1, 0.025];
 
 cylinder_hight = 165;
 cylinder_rad = 45/2;
-difference(){
-    union(){
-        difference()    {
+
+union(){
+    difference()    {
      
-        translate([0,0,cylinder_hight/2])
-        // bark_cylinder(h = cylinder_hight,r = cylinder_rad);
-        cylinder(h = cylinder_hight,r = cylinder_rad, center = true);
+    translate([0,0,cylinder_hight/2])
+    
+    cylinder(h = cylinder_hight,r = cylinder_rad, center = true);
         
-        translate([0,0,120])
-        cylinder(h = cylinder_hight-10,r = cylinder_rad-2);
+    translate([0,0,90])
+    cylinder(h = cylinder_hight-10,r = cylinder_rad-2);
         
-        }
     }
+}
+    
     
 
-    translate([0,0,-20])
-    cylinder(d=1000,h=20);
-    
-}
 
 difference(){
 
@@ -62,15 +59,15 @@ difference(){
     cylinder(d=4300,h=20);
 }
 
-translate([-25,0,130])
-rotate([-30,-160,90])
-    hull_sphere_snake([[0,-5,0,5],[10,8.5,10,4.2],
-    [2,62.50,25,2]]);
+    hull_sphere_snake([
+    [-20,-5,130,6],
+    [-40,0,140,6],
+    [-80,6,150,6]]);
 
-translate([0,-30,70])
-rotate([165,15,0])
-    hull_sphere_snake([[0,-5,0,7],[10,8.5,0,6],
-    [2,62.50,-2.5,6]]);
+    hull_sphere_snake([
+    [7, -85, 86,6], 
+    [10,-35,70,6],
+    [2,-20,65,6]]);
     
 hull_sphere_snake([
     [0, 0, 80, 7],
@@ -78,7 +75,19 @@ hull_sphere_snake([
     [35, 40, 90, 6]
   ]);
 
-  translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
+hull_sphere_snake([
+    [20, 0, 110, 7],
+    [40, -20, 115, 6],
+    [75, 0, 120, 6]
+  ]);
+
+hull_sphere_snake([
+    [-20, 15, 110, 7],
+    [-40, 20, 115, 6],
+    [-75, 0, 122, 6]
+  ]);
+
+translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
 
 
 
@@ -86,7 +95,7 @@ hull_sphere_snake([
 translate([7, -85, 86]) rotate([0, 0, -100]) branch_key(offset_to_zero = false);
 
 
-
+translate([-80,6,150]) rotate([0, -150, 0]) branch_key(offset_to_zero = false);
 
 
 
