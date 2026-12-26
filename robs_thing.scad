@@ -33,32 +33,25 @@ difference(){
 
 }
 
-difference(){
+
 
 
     hull_sphere_snake([
-        [-20,-5,130,7],
-        [-40,0,140,6],
-        [-80,6,150,6]]);  
+        [-20,-5,122.5,8],
+        [-40,0,130,7],
+        [-50,6,150,6]]);  
     
     
-    hull_sphere_snake([
-        [-20,-5,130,5.5],
-        [-40,0,140,4.5],
-        [-80,6,150,4.5]]);
 
-}
-difference(){
+
+
     hull_sphere_snake([
-        [7, -55, 86,6], 
-        [10,-35,70,6],
+        [7, -55, 86,8], 
+        [10,-35,70,7],
         [2,-20,65,6]]);
     
-    hull_sphere_snake([
-        [7, -55, 86,4.5], 
-        [10,-35,70,4.5],
-        [2,-20,65,4.5]]);
-}
+
+
     
 
 hull_sphere_snake([
@@ -87,7 +80,7 @@ translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
 translate([7, -55, 86]) rotate([0, 0, -100]) branch_key(offset_to_zero = false);
 
 
-translate([-80,6,150]) rotate([0, 0, 180]) branch_key(offset_to_zero = false);
+translate([-50,6,150]) rotate([0, 0, 180]) branch_key(offset_to_zero = false);
 
 
 
