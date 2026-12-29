@@ -83,7 +83,11 @@ module keyed_branch(offset_to_zero = true) {
   }
 }
 
-module branch_key(offset_to_zero = true) {
+module branch_key(
+  clip_angle = 0,
+  clip_dist = 0,
+  offset_to_zero = true) {
+    
   branch_rad = 6;
   branch_length = 10;
   branch_angle = 15;
@@ -97,33 +101,48 @@ module branch_key(offset_to_zero = true) {
   key_length = 12.5;
   key_taper = 1;
   key_taper_length = key_length + key_taper;
-
+  
+  clip_z = branch_rad - rod_rad + clip_dist;
   maybe_offset_to_zero = offset_to_zero ? cos(branch_angle) * branch_rad : 0;
 
   translate([0, 0, maybe_offset_to_zero]) rotate([0, 90 - branch_angle, 0]) {
-      
-    // Base branch
-    translate([0, 0, branch_length/2])
-      cylinder(h = branch_length, r = branch_rad, center = true, $fn = 64);
-      
-    // Rod
-    hull() {
-      translate([0, 0, branch_length + straight_rod_length/2])
-        cylinder(h = straight_rod_length, r = rod_rad, center = true, $fn = 64);
-      translate([0, 0, branch_length + rod_length/2])
-        cylinder(h = rod_length, r = rod_rad - rod_taper, center = true, $fn = 64);
-    }
-    
-    // Rod key
-    hull() {
-      translate([0, 0, branch_length + key_length/2])
-        cylinder(h = key_length, r = key_rad, center = true, $fn = 64);
-      translate([key_rad - key_height - rod_rad, 0, branch_length + key_length/2])
-        cylinder(h = key_length, r = key_rad, center = true, $fn = 64);
-      translate([0, 0, branch_length + key_taper_length/2])
-        cylinder(h = key_taper_length, r = SMALL_VAL, center = true, $fn = 64);
-      translate([key_rad - key_height - rod_rad, 0, branch_length + key_taper_length/2])
-        cylinder(h = key_taper_length, r = SMALL_VAL, center = true, $fn = 64);
+    union(){
+        
+      // Base branch
+      translate([0, 0, branch_length/2])
+        cylinder(h = branch_length, r = branch_rad, center = true, $fn = 64);
+          
+      // Rod
+      difference() {
+        hull() {
+          translate([0, 0, branch_length + straight_rod_length/2])
+            cylinder(h = straight_rod_length, r = rod_rad, center = true, $fn = 64);
+          translate([0, 0, branch_length + rod_length/2])
+            cylinder(h = rod_length, r = rod_rad - rod_taper, center = true, $fn = 64);
+        }
+        // translate([branch_length + rod_length/2,0,clip_z/2]) {
+        translate([branch_rad - clip_z/2, 0, branch_length + rod_length/2]) {
+            // rotate([-clip_angle,0,0])
+            rotate([0, 0, -clip_angle])
+              // cube([rod_length,branch_rad*2, clip_z], center = true);
+              cube([clip_z, branch_rad*2, rod_length], center = true);
+              
+            rotate([0, 0, clip_angle])
+              cube([clip_z, branch_rad*2, rod_length], center = true);
+        }
+      }
+        
+      // Rod key
+      hull() {
+        translate([0, 0, branch_length + key_length/2])
+          cylinder(h = key_length, r = key_rad, center = true, $fn = 64);
+        translate([key_rad - key_height - rod_rad, 0, branch_length + key_length/2])
+          cylinder(h = key_length, r = key_rad, center = true, $fn = 64);
+        translate([0, 0, branch_length + key_taper_length/2])
+          cylinder(h = key_taper_length, r = SMALL_VAL, center = true, $fn = 64);
+        translate([key_rad - key_height - rod_rad, 0, branch_length + key_taper_length/2])
+          cylinder(h = key_taper_length, r = SMALL_VAL, center = true, $fn = 64);
+      }
     }
   }
 }
@@ -257,6 +276,7 @@ module bark_cylinder(
     }
   }
 }
+
 
 
 // translate([0, 0, 50])

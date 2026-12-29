@@ -73,15 +73,15 @@ hull_sphere_snake([
     [-75, 0, 122, 3]
   ]);
 
-translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false);
+translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = true, clip_angle = 15, clip_dist = 0.75);
 
 
 
 
-translate([7, -55, 86]) rotate([0, 0, -100]) branch_key(offset_to_zero = false);
+translate([7, -55, 86]) rotate([0, 0, -100]) branch_key(0,0,offset_to_zero = false);
 
 
-translate([-50,6,150]) rotate([0, 0, 180]) branch_key(offset_to_zero = false);
+translate([-50,6,150]) rotate([0, 0, 180]) branch_key(0,0,offset_to_zero = false);
 
 
 
