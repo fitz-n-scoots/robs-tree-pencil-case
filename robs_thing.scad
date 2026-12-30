@@ -73,7 +73,7 @@ hull_sphere_snake([
     [-75, 0, 122, 3]
   ]);
 
-translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = true, clip_angle = 15, clip_dist = 0.75);
+translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false, clip_angle = 15, clip_dist = 0.75);
 
 
 
