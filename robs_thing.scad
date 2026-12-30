@@ -1,70 +1,92 @@
 
+include <tree_helpers.scad>
 
-module hull_sphere_snake(snake_xyzr_list) {
-  echo(snake_xyzr_list);
-  for(i = [0:1:len(snake_xyzr_list)-2]) {
-    x1 = snake_xyzr_list[i][0];
-    x2 = snake_xyzr_list[i+1][0];
-    y1 = snake_xyzr_list[i][1];
-    y2 = snake_xyzr_list[i+1][1];
-    z1 = snake_xyzr_list[i][2];
-    z2 = snake_xyzr_list[i+1][2];
-    r1 = snake_xyzr_list[i][3];
-    r2 = snake_xyzr_list[i+1][3];
-    hull() {
-      translate([x1, y1, z1]) sphere(r = r1, $fn = 32);
-      translate([x2, y2, z2]) sphere(r = r2, $fn = 32);
+
+
+
+cylinder_hight = 165;
+cylinder_rad = 45/2;
+
+union(){
+    difference()    {
+     
+    translate([0,0,cylinder_hight/2])
+    
+    bark_cylinder(h = cylinder_hight,r = cylinder_rad, center = true);
+        
+    translate([0,0,55])
+    cylinder(h = 110,r = cylinder_rad-2);
+        
     }
-  }
 }
+    
+    
 
-/*
-hull_sphere_snake([
-  [0,0,0.2,0.3],
-  [2,1,0.2,0.2],
-  [4,1.25,0.1,0.1]
-]);
-*/
-
-bark_scrape_rad = [0.025, 0.1, 0.125, 0.1, 0.025];
-
-module bark_cylinder(h, r) {
-
-  difference() {
-    cylinder(r = r, h = h, center = true, $fn = 128);
-      // Start with 3 strips
-    for(i = [0:1:2]) {
-      // Start with 5 points per strip
-      for(j = [0:1:3]) {
-        hull() {
-          rotate([0, 0, 15 * j - 30 + 120 * i]) translate([r, 0, 0.2 * j - 0.4]) sphere(r = bark_scrape_rad[j], $fn = 3);
-          rotate([0, 0, 15 * (j+1) - 30 + 120 * i]) translate([r, 0, 0.2 * (j+1) - 0.4]) sphere(r = bark_scrape_rad[(j+1)], $fn = 3);
-        }
-      }
-    }
-  }
-}
 
 difference(){
-union(){
-translate([0,0,65])
-bark_cylinder(130, 50);
 
-translate([50,25,0])
- hull_sphere_snake([[0,-10,0,10],[20,17,0,8.4],
-  [4,125,1,6]]);
-
-translate([-90,100,0])
- hull_sphere_snake([[74,-63,0,10],[20,17,0,8.4],
-  [4,125,1,6]]);
-
-translate([0,-45,0])
-rotate([0,0,140])
- hull_sphere_snake([[0,10,0,10],[-20.76,103,0,8.4],
-  [4,125,0,6],[4,105,0,6]]);
-}
-
-translate([0,0,-20])
-cylinder(d=1000,h=20);
+    translate([0,0,-5])
+        rando_roots (num_roots = 5);
+    
+    translate([0,0,-20])
+    cylinder(d=4300,h=20);
 
 }
+
+
+
+
+    hull_sphere_snake([
+        [-20,-5,122.5,8],
+        [-40,0,130,7],
+        [-50,6,150,6]]);  
+    
+    
+
+
+
+    hull_sphere_snake([
+        [2,-20,65,8],
+        [10,-35,70,7],
+        [7, -55, 86,6]]);
+        
+    
+
+
+    
+
+hull_sphere_snake([
+    [15, 15, 80, 7],
+    [30, 20, 85, 6],
+    [35, 40, 90, 6]
+  ]);
+
+hull_sphere_snake([
+    [20, 0, 110, 7],
+    [40, -20, 115, 5],
+    [75, 0, 120, 3]
+  ]);
+
+hull_sphere_snake([
+    [-20, 15, 110, 7],
+    [-40, 20, 115,5 ],
+    [-75, 0, 122, 3]
+  ]);
+
+translate([35, 40, 90]) rotate([0, 0, 45]) branch_key(offset_to_zero = false, clip_angle = 15, clip_dist = 0.75);
+
+
+
+
+translate([7, -55, 86]) rotate([0, 0, -100]) branch_key(0,0,offset_to_zero = false);
+
+
+translate([-50,6,150]) rotate([0, 0, 180]) branch_key(0,0,offset_to_zero = false);
+
+
+
+
+
+
+
+
