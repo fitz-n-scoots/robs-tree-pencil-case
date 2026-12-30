@@ -40,7 +40,7 @@ module keyed_branch(offset_to_zero = true) {
   sock_taper_dist = 1;
   sock_taper = 1;
   sock_rad = 3.25;
-  key_sock_height = 1.75;
+  key_sock_height = 1.25;
   key_sock_rad = 0.75;
   key_sock_taper = 0.5;
 
